@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f1a2c;
+  --foreground: #0f172a;
+
+  /* JDJS University Shared Brand & Surface Tokens */
+  --jdjs-navy: #162338;
+  --jdjs-navy-hover: #1f314d;
+  --jdjs-staff-teal: #0f4c5c;
+  --jdjs-staff-teal-hover: #0b3945;
+  --jdjs-gold: #d4a843;
+  --jdjs-gold-dark: #c89d3c;
+  --jdjs-card-radius: 1rem;
+  --jdjs-card-shadow: 0 2px 10px rgba(15, 26, 44, 0.06);
+  --jdjs-card-border: rgba(226, 232, 240, 0.85);
+
+  /* Shared Status Color Tokens */
+  --jdjs-status-completed: #059669;
+  --jdjs-status-assigned: #2563eb;
+  --jdjs-status-progress: #d97706;
+  --jdjs-status-hold: #ea580c;
+  --jdjs-status-overdue: #dc2626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  button:not(:disabled):hover,
+  [role="button"]:not([aria-disabled="true"]):hover {
+    transform: translateY(-1.5px) scale(1.015);
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  [role="button"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
